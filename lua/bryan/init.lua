@@ -3,7 +3,7 @@ require("bryan.set")
 require("bryan.lazy_init")
 
 local augroup = vim.api.nvim_create_augroup
-local ThePrimeagenGroup = augroup('ThePrimeagen', {})
+local bryanGroup = augroup('Bryan', {})
 
 local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup('HighlightYank', {})
@@ -15,14 +15,15 @@ end
 vim.filetype.add({
     extension = {
         templ = 'templ',
+        html = 'htmldjango',
     }
 })
 
-local theme = 2 
+local theme = 1 
 autocmd('BufEnter', {
-    group = ThePrimeagenGroup,
+    group = bryanGroup,
     callback = function()
-        if theme == 1 then
+        if theme == 2 then
             pcall(vim.cmd.colorscheme, "tokyonight-night")
         else
             pcall(vim.cmd.colorscheme, "rose-pine-moon")
